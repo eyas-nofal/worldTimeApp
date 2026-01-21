@@ -1,8 +1,8 @@
 World Time Application 
-A functional and stylish Flutter application that provides real-time clock data for various cities across the globe. The app demonstrates the use of REST APIs, asynchronous programming, and dynamic UI updates based on real-time data.
+A functional and stylish Flutter application that provides real-time clock data for various cities across the globe. The app demonstrates the use of REST APIs and asynchronous programming.
 
 Features
-Live Time Data: Integrates with the World Time API to fetch accurate, real-time data.
+Live Time Data: Integrates with the World Time API to fetch accurate.
 
 Dynamic Theme Switching: The application automatically detects if it is day or night in the selected city and updates the background image accordingly.
 
@@ -12,7 +12,7 @@ Interactive Selection: A dedicated page for choosing different countries with fl
 
 User Experience: Includes a professional loading spinner and toast notifications for a polished feel.
 
-🛠️ Tech Stack & Packages
+Tech Stack & Packages
 Framework: Flutter
 
 Networking: http - For making GET requests to the time server.
