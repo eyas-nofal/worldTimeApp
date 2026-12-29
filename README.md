@@ -1,31 +1,34 @@
-World Time Application 
-A functional and stylish Flutter application that provides real-time clock data for various cities across the globe. The app demonstrates the use of REST APIs and asynchronous programming.
+# Flutter World Time App
 
-Features
-Live Time Data: Integrates with the World Time API to fetch accurate.
+A Flutter world clock that fetches live timezone data over HTTP and adapts its background image to daytime or nighttime in the selected city.
 
-Dynamic Theme Switching: The application automatically detects if it is day or night in the selected city and updates the background image accordingly.
+**Flutter · Dart · REST API (`http`) · `intl`**
 
-Named Routing: Implements a clean navigation structure for moving between screens.
+---
 
-Interactive Selection: A dedicated page for choosing different countries with flag icons and organized lists.
+## Features
 
-User Experience: Includes a professional loading spinner and toast notifications for a polished feel.
+- **Live Timezone Fetching:** Queries `https://time.now/developer/api/timezone/<zone>` via `http` and parses `utc_datetime` and `utc_offset` into `hh:mm a` format using `intl`.
+- **Day/Night Theme Switching:** Automatically displays `assets/day.png` between 06:00 and 17:59 local time and `assets/night.png` otherwise.
+- **City Selection with Flags:** Includes 7 cities with bundled flag icons — Amman, Cairo, Riyadh, Algiers, Tunis, Ottawa (`America/Toronto`), and Sydney — defaulting to `Asia/Amman` on startup.
+- **Loading & Feedback:** Shows a `SpinKitSpinningLines` loader (`flutter_spinkit`) while fetching the initial timezone and uses `fluttertoast` if the user returns from the city list without choosing a city.
 
-Tech Stack & Packages
-Framework: Flutter
+## Implementation & Offline Behavior
 
-Networking: http - For making GET requests to the time server.
+Navigation uses Flutter named routes (`/LoadingPage`, `/StartPage`, `/ChooseCountryPage`), passing timezone maps back via `Navigator.pop`. Network access is required to fetch current times; if the API request fails or the device is offline, `AllCountries.getTime()` catches the error and falls back to `"Error"` and `"Unknown"` without offline timezone calculation.
 
-Date Formatting: intl - To convert raw UTC data into a readable hh:mm a format.
+---
 
-UI Components: * flutter_spinkit: For the "Spinning Lines" loading animation.
+## Prerequisites & Setup
 
-fluttertoast: To provide feedback when a user navigates back without selection.
+### Prerequisites
+- **Flutter SDK** and **Dart SDK** `^3.10.7`
+- Internet access for remote timezone API requests
 
-Application Flow
-Loading Screen: The entry point where the app fetches default timezone data (Amman, Jordan).
-
-Home Dashboard: Displays the current time, location name, and a background representing the time of day.
-
-Selection Screen: A list of various global cities. When a user selects a city, the app fetches new data and pops back to the dashboard to update the view.
+### Run Locally
+```bash
+git clone https://github.com/eyas-nofal/worldTimeApp.git
+cd worldTimeApp
+flutter pub get
+flutter run
+```
